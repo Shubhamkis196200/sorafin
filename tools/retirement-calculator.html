@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Retirement Calculator | Sorafin</title>
+  <meta name="description" content="Plan for retirement by estimating how much you need to save.">
+  <meta name="keywords" content="retirement calculator, retirement savings calculator">
+  <link rel="canonical" href="https://sorafin.com/tools/retirement-calculator.html">
+  <meta property="og:title" content="Retirement Calculator | Sorafin">
+  <meta property="og:description" content="Plan for retirement by estimating how much you need to save.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://sorafin.com/tools/retirement-calculator.html">
+  <meta name="twitter:card" content="summary_large_image">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💰</text></svg>">
+  <style>
+    .result-value { font-size: 1.5rem; font-weight: 700; color: #065f46; }
+    .calc-card { background: linear-gradient(135deg, #f0fdf4 0%, #ffffff 100%); }
+    input[type=number] { -moz-appearance: textfield; }
+    input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; }
+  </style>
+</head>
+<body class="bg-gray-50 text-gray-900 min-h-screen flex flex-col">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Retirement Calculator","description":"Plan for retirement by estimating how much you need to save.","url":"https://sorafin.com/tools/retirement-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Web","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+  <nav class="bg-emerald-900 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between">
+      <a href="/" class="text-2xl font-bold tracking-tight">
+        <span class="text-amber-400">$</span> Sorafin
+      </a>
+      <div class="hidden md:flex gap-6 text-sm font-medium">
+        <a href="/" class="hover:text-amber-300 transition">Home</a>
+        <a href="/tools/" class="hover:text-amber-300 transition">All Tools</a>
+        <a href="/about.html" class="hover:text-amber-300 transition">About</a>
+      </div>
+      <button onclick="document.getElementById('mobile-menu').classList.toggle('hidden')" class="md:hidden text-white">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden px-4 pb-3 space-y-2 text-sm">
+      <a href="/" class="block py-1 hover:text-amber-300">Home</a>
+      <a href="/tools/" class="block py-1 hover:text-amber-300">All Tools</a>
+      <a href="/about.html" class="block py-1 hover:text-amber-300">About</a>
+    </div>
+  </nav>
+  <main class="flex-1 max-w-4xl mx-auto px-4 py-8 w-full">
+    <nav class="text-sm text-gray-500 mb-6">
+      <a href="/" class="hover:text-emerald-700">Home</a> →
+      <a href="/tools/" class="hover:text-emerald-700">Tools</a> →
+      <span class="text-gray-700">Retirement Calculator</span>
+    </nav>
+
+    <div class="mb-8">
+      <span class="inline-block bg-emerald-100 text-emerald-800 text-xs font-semibold px-3 py-1 rounded-full mb-3">🏖️ Retirement</span>
+      <h1 class="text-3xl md:text-4xl font-bold text-gray-900 mb-3">Retirement Calculator</h1>
+      <p class="text-lg text-gray-600">Plan for retirement by estimating how much you need to save.</p>
+    </div>
+
+    <div class="calc-card rounded-2xl shadow-lg border border-emerald-100 p-6 md:p-8 mb-8">
+      <div class="grid md:grid-cols-2 gap-4 mb-6">
+        
+    <div>
+      <label for="age" class="block text-sm font-medium text-gray-700 mb-1">Current Age</label>
+      <div class="relative">
+        
+        <input type="number" id="age" value="30" step="1"
+          class="w-full pl-3 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          oninput="calculate()">
+        
+      </div>
+    </div>
+
+    <div>
+      <label for="retireAge" class="block text-sm font-medium text-gray-700 mb-1">Retirement Age</label>
+      <div class="relative">
+        
+        <input type="number" id="retireAge" value="65" step="1"
+          class="w-full pl-3 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          oninput="calculate()">
+        
+      </div>
+    </div>
+
+    <div>
+      <label for="saved" class="block text-sm font-medium text-gray-700 mb-1">Currently Saved</label>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">$</span>
+        <input type="number" id="saved" value="50000" step="1"
+          class="w-full pl-8 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          oninput="calculate()">
+        
+      </div>
+    </div>
+
+    <div>
+      <label for="monthly" class="block text-sm font-medium text-gray-700 mb-1">Monthly Contribution</label>
+      <div class="relative">
+        <span class="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">$</span>
+        <input type="number" id="monthly" value="800" step="1"
+          class="w-full pl-8 pr-3 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          oninput="calculate()">
+        
+      </div>
+    </div>
+
+    <div>
+      <label for="rate" class="block text-sm font-medium text-gray-700 mb-1">Expected Return (%)</label>
+      <div class="relative">
+        
+        <input type="number" id="rate" value="7" step="0.1"
+          class="w-full pl-3 pr-8 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition"
+          oninput="calculate()">
+        <span class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 text-sm">%</span>
+      </div>
+    </div>
+      </div>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        
+    <div class="bg-white rounded-lg p-4 border border-emerald-100">
+      <p class="text-sm text-gray-500 mb-1">Retirement Savings</p>
+      <p class="result-value"><span>$</span><span id="result-total">—</span><span></span></p>
+    </div>
+
+    <div class="bg-white rounded-lg p-4 border border-emerald-100">
+      <p class="text-sm text-gray-500 mb-1">Total Contributed</p>
+      <p class="result-value"><span>$</span><span id="result-invested">—</span><span></span></p>
+    </div>
+
+    <div class="bg-white rounded-lg p-4 border border-emerald-100">
+      <p class="text-sm text-gray-500 mb-1">Investment Growth</p>
+      <p class="result-value"><span>$</span><span id="result-growth">—</span><span></span></p>
+    </div>
+
+    <div class="bg-white rounded-lg p-4 border border-emerald-100">
+      <p class="text-sm text-gray-500 mb-1">Monthly Income (4% Rule)</p>
+      <p class="result-value"><span>$</span><span id="result-monthlyRetire">—</span><span></span></p>
+    </div>
+      </div>
+    </div>
+
+    <div class="bg-white rounded-xl shadow p-6 mb-8">
+      <h2 class="text-xl font-bold mb-3">How to Use This Calculator</h2>
+      <p class="text-gray-600 mb-3">Enter your values in the fields above and the results will update automatically. Adjust the inputs to explore different scenarios and find the best option for your financial situation.</p>
+      <h2 class="text-xl font-bold mb-3 mt-6">About Retirement</h2>
+      <p class="text-gray-600 mb-4">Plan for retirement by estimating how much you need to save. This free tool helps you make informed financial decisions with accurate calculations. All results are estimates — consult a financial professional for personalized advice.</p>
+      <h3 class="text-lg font-semibold mt-4 mb-2">The 4% Rule Explained</h3>
+      <p class="text-gray-600 mb-3">The 4% rule suggests you can safely withdraw 4% of your retirement savings each year (adjusted for inflation) without running out of money over a 30-year retirement. So if you need $50,000/year in retirement income, you need $1.25 million saved.</p>
+      <h3 class="text-lg font-semibold mt-4 mb-2">Savings Benchmarks by Age</h3>
+      <p class="text-gray-600 mb-3">Fidelity recommends saving: 1x salary by 30, 3x by 40, 6x by 50, 8x by 60, and 10x by 67. These are guidelines — your actual needs depend on your desired lifestyle, Social Security benefits, and other income sources.</p>
+    </div>
+
+    <div class="bg-amber-50 border border-amber-200 rounded-xl p-4 mb-8">
+      <p class="text-sm text-amber-800"><strong>⚠️ Disclaimer:</strong> This calculator provides estimates for informational purposes only. Results should not be considered financial advice. Consult a licensed financial advisor for decisions affecting your finances.</p>
+    </div>
+
+    <div class="mb-8">
+      <h2 class="text-xl font-bold mb-4">Related Tools</h2>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <a href="/tools/401k-calculator.html" class="block bg-white rounded-xl p-4 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-emerald-800 mb-1">401(k) Calculator</h3>
+          <p class="text-sm text-gray-500">Estimate your 401(k) balance at retirement with employer matching....</p>
+        </a><a href="/tools/roth-ira-calculator.html" class="block bg-white rounded-xl p-4 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-emerald-800 mb-1">Roth IRA Calculator</h3>
+          <p class="text-sm text-gray-500">Project your Roth IRA growth and tax-free retirement income....</p>
+        </a><a href="/tools/social-security-calculator.html" class="block bg-white rounded-xl p-4 border border-gray-200 hover:border-emerald-300 hover:shadow-md transition">
+          <h3 class="font-semibold text-emerald-800 mb-1">Social Security Estimator</h3>
+          <p class="text-sm text-gray-500">Estimate your Social Security benefits based on earnings....</p>
+        </a>
+      </div>
+    </div>
+  </main>
+  <footer class="bg-gray-900 text-gray-400 mt-16">
+    <div class="max-w-6xl mx-auto px-4 py-12">
+      <div class="grid md:grid-cols-4 gap-8 mb-8">
+        <div>
+          <h3 class="text-white font-bold text-lg mb-3"><span class="text-amber-400">$</span> Sorafin</h3>
+          <p class="text-sm">Smart financial tools and calculators to help you make better money decisions.</p>
+        </div>
+        <div>
+          <h4 class="text-white font-semibold mb-3">Mortgage & Home</h4>
+          <ul class="space-y-1 text-sm"><li><a href="/tools/mortgage-calculator.html" class="hover:text-amber-300 transition">Mortgage Calculator</a></li><li><a href="/tools/home-affordability-calculator.html" class="hover:text-amber-300 transition">Home Affordability Calculator</a></li><li><a href="/tools/rent-vs-buy-calculator.html" class="hover:text-amber-300 transition">Rent vs Buy Calculator</a></li><li><a href="/tools/refinance-calculator.html" class="hover:text-amber-300 transition">Refinance Calculator</a></li></ul>
+        </div><div>
+          <h4 class="text-white font-semibold mb-3">Investing</h4>
+          <ul class="space-y-1 text-sm"><li><a href="/tools/compound-interest-calculator.html" class="hover:text-amber-300 transition">Compound Interest Calculator</a></li><li><a href="/tools/investment-return-calculator.html" class="hover:text-amber-300 transition">Investment Return Calculator</a></li><li><a href="/tools/stock-profit-calculator.html" class="hover:text-amber-300 transition">Stock Profit Calculator</a></li><li><a href="/tools/dividend-calculator.html" class="hover:text-amber-300 transition">Dividend Calculator</a></li></ul>
+        </div><div>
+          <h4 class="text-white font-semibold mb-3">Budgeting</h4>
+          <ul class="space-y-1 text-sm"><li><a href="/tools/budget-calculator.html" class="hover:text-amber-300 transition">50/30/20 Budget Calculator</a></li><li><a href="/tools/net-worth-calculator.html" class="hover:text-amber-300 transition">Net Worth Calculator</a></li><li><a href="/tools/emergency-fund-calculator.html" class="hover:text-amber-300 transition">Emergency Fund Calculator</a></li><li><a href="/tools/hourly-to-salary-calculator.html" class="hover:text-amber-300 transition">Hourly to Salary Calculator</a></li></ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-800 pt-6 text-sm text-center">
+        <p class="mb-2"><strong class="text-gray-300">Disclaimer:</strong> Sorafin tools provide estimates for educational purposes only. They do not constitute financial advice. Consult a qualified financial advisor before making financial decisions.</p>
+        <p>&copy; 2026 Sorafin. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+  <script>function calculate() {
+    try {
+      const age = parseFloat(document.getElementById('age').value) || 0;
+      const retireAge = parseFloat(document.getElementById('retireAge').value) || 0;
+      const saved = parseFloat(document.getElementById('saved').value) || 0;
+      const monthly = parseFloat(document.getElementById('monthly').value) || 0;
+      const rate = parseFloat(document.getElementById('rate').value) || 0;
+      const result = (function() { const years=retireAge-age,r=rate/100/12,n=years*12;const fv=saved*Math.pow(1+r,n)+monthly*((Math.pow(1+r,n)-1)/r);const invested=saved+monthly*n;return{total:fv.toFixed(0),invested:invested.toFixed(0),growth:(fv-invested).toFixed(0),monthlyRetire:(fv*0.04/12).toFixed(2)}; })();
+      document.getElementById('result-total').textContent = typeof result.total === 'string' ? (isNaN(Number(result.total)) ? result.total : Number(result.total).toLocaleString()) : Number(result.total).toLocaleString();
+      document.getElementById('result-invested').textContent = typeof result.invested === 'string' ? (isNaN(Number(result.invested)) ? result.invested : Number(result.invested).toLocaleString()) : Number(result.invested).toLocaleString();
+      document.getElementById('result-growth').textContent = typeof result.growth === 'string' ? (isNaN(Number(result.growth)) ? result.growth : Number(result.growth).toLocaleString()) : Number(result.growth).toLocaleString();
+      document.getElementById('result-monthlyRetire').textContent = typeof result.monthlyRetire === 'string' ? (isNaN(Number(result.monthlyRetire)) ? result.monthlyRetire : Number(result.monthlyRetire).toLocaleString()) : Number(result.monthlyRetire).toLocaleString();
+    } catch(e) { console.error(e); }
+  }
+  document.addEventListener('DOMContentLoaded', calculate);</script>
+</body>
+</html>
